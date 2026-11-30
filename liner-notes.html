@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Music Psychoanalyzer — Playlist analyzer</title>
 <link rel="stylesheet" href="liner-notes.css">
-<script src="liner-notes.js" defer></script>
+<script src="liner-notes.js?v=track-research" defer></script>
 </head>
 <body>
 <header class="mast"><a href="liner-notes.html"><span class="mark">◉</span> Music Psychoanalyzer</a><span>PLAYLIST ANALYZER</span></header>
@@ -27,12 +27,14 @@
 <label for="name">Playlist name</label><input id="name" placeholder="e.g. After Hours" maxlength="120">
 <label for="screenshots">Playlist screenshots</label>
 <input id="screenshots" type="file" accept="image/png,image/jpeg,image/webp" multiple>
-<p class="hint">Crop to the song rows, with the title above the artist. You can select multiple screenshots.</p>
+<p class="hint">Crop to the title and artist column to improve accuracy. You can select multiple screenshots.</p>
 <button type="button" class="secondary" id="import-screenshots">Extract songs</button>
 <p id="import-status" role="status"></p>
 <label for="tracks">Track list</label><textarea id="tracks" rows="6" placeholder="Grimes — Oblivion&#10;Portishead — Roads&#10;Massive Attack — Teardrop"></textarea>
-<p class="hint">One track per line as Artist — Track. Optional: add a musical cue after a |.</p>
+<p class="hint">One track per line. Artist — Track and title-only rows both work. Optional: add a musical cue after a |.</p>
 <label for="audio">Audio files (optional)</label><input id="audio" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" multiple><p class="hint">Choose local audio files to measure frequencies. Select files in playlist order, or use the track list alone for a mood-tag breakdown.</p>
+<label><input id="research" type="checkbox" checked> Look up recordings in MusicBrainz</label>
+<p class="hint">Sends listed titles and artists to MusicBrainz to find recording credits and release history.</p>
 <div class="actions"><button type="submit">Analyze playlist</button><button type="button" id="demo" class="secondary">Try a sample</button></div>
 <p id="error" role="alert"></p>
 </form>
@@ -49,6 +51,6 @@
 <div id="eras"></div><p id="era-status" role="status"></p>
 </section>
 </main>
-<footer>Audio and track lists stay in your browser. Personality reads are for fun.</footer>
+<footer>Audio stays in your browser. Personality reads are for fun.</footer>
 </body>
 </html>
