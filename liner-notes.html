@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Psychoanalyzer — Playlist analyzer</title>
+<link rel="stylesheet" href="liner-notes.css">
+<script src="liner-notes.js" defer></script>
+</head>
+<body>
+<header class="mast"><a href="liner-notes.html"><span class="mark">◉</span> Music Psychoanalyzer</a><span>PLAYLIST ANALYZER</span></header>
+<main>
+<section class="hero">
+<div><h1>Read between<br>the <em>tracks.</em></h1><p>Trace the sound of different chapters in your life, or explore what a playlist captures about someone you care about.</p></div>
+<div class="sleeve" aria-hidden="true"><div class="record"><div class="label">LN<span>•</span></div></div></div>
+</section>
+<div class="workspace">
+<section class="panel input">
+<h2>Your playlist</h2>
+<form id="form">
+<label for="mode">What are you exploring?</label>
+<select id="mode"><option value="era">Life era</option><option value="relationship">Friendship or romance</option><option value="playlist">Playlist only</option></select>
+<div id="era"><label for="period">When was this?</label><input id="period" maxlength="120" placeholder="e.g. Summer 2025"></div>
+<div id="relationship" hidden>
+<label for="kind">Relationship</label><select id="kind"><option>Friendship</option><option>Romantic interest</option><option>Partner</option><option>Former partner</option></select>
+</div>
+<label for="name">Playlist name</label><input id="name" placeholder="e.g. After Hours" maxlength="120">
+<label for="screenshots">Playlist screenshots</label>
+<input id="screenshots" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<p class="hint">Crop to the song rows, with the title above the artist. You can select multiple screenshots.</p>
+<button type="button" class="secondary" id="import-screenshots">Extract songs</button>
+<p id="import-status" role="status"></p>
+<label for="tracks">Track list</label><textarea id="tracks" rows="6" placeholder="Grimes — Oblivion&#10;Portishead — Roads&#10;Massive Attack — Teardrop"></textarea>
+<p class="hint">One track per line as Artist — Track. Optional: add a musical cue after a |.</p>
+<label for="audio">Audio files (optional)</label><input id="audio" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" multiple><p class="hint">Choose local audio files to measure frequencies. Select files in playlist order, or use the track list alone for a mood-tag breakdown.</p>
+<div class="actions"><button type="submit">Analyze playlist</button><button type="button" id="demo" class="secondary">Try a sample</button></div>
+<p id="error" role="alert"></p>
+</form>
+</section>
+<section class="panel results" aria-labelledby="report">
+<div class="heading"><h2 id="report" tabindex="-1">The read</h2><button id="copy" class="secondary" hidden>Copy report</button></div>
+<p id="status" role="status"></p>
+<div id="output"><div class="empty"><span aria-hidden="true">◉</span><p>Your report appears here after you analyze a playlist.</p></div></div>
+</section>
+</div>
+<section class="panel comparison" aria-labelledby="eras-heading">
+<div class="heading"><h2 id="eras-heading">Compare life eras</h2><button id="save-era" type="button" class="secondary" disabled>Save current era</button></div>
+<p class="hint">Save two or more eras to compare. Saved summaries stay in this browser.</p>
+<div id="eras"></div><p id="era-status" role="status"></p>
+</section>
+</main>
+<footer>Audio and track lists stay in your browser. Personality reads are for fun.</footer>
+</body>
+</html>
